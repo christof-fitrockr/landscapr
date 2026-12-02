@@ -1,0 +1,19 @@
+# Flowscribe-Katalog: Rollen und Systeme, auf die Prozesse per id verweisen
+format: flowscribe/v1
+roles:
+  - id: buchhaltung
+    name: Buchhaltung
+  - id: kostenstelle
+    name: Kostenstellenverantwortliche/r
+  - id: gf
+    name: Geschäftsführung
+systems:
+  - id: outlook
+    name: Outlook
+  - id: erp
+    name: ERP
+  - id: ocr
+    name: OCR-Eingangsrechnung
+    description: Automatische Rechnungserfassung
+  - id: workflow
+    name: Freigabe-Workflow

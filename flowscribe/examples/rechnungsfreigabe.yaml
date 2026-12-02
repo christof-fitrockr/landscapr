@@ -1,0 +1,138 @@
+# Flowscribe-Prozess (Format flowscribe/v1) – bearbeitbar mit Flowscribe oder per Hand
+format: flowscribe/v1
+id: rechnungsfreigabe
+name: Rechnungsfreigabe
+description: Eingangsrechnungen prüfen, freigeben und buchen.
+owner: Finance
+tags:
+  - finance
+  - p2p
+variants:
+  as_is:
+    description: Papier- und mailbasiert, Freigaben per Mail.
+    steps:
+      - id: start
+        type: start
+        name: Rechnung geht ein
+        next:
+          - s1
+      - id: s1
+        type: task
+        name: Rechnung abtippen
+        role: buchhaltung
+        system: erp
+        duration_min: 10
+        pain_points:
+          - Manuelles Abtippen
+          - Tippfehler
+        next:
+          - s2
+      - id: s2
+        type: task
+        name: Freigabe per Mail anfragen
+        role: buchhaltung
+        system: outlook
+        duration_min: 5
+        next:
+          - s3
+      - id: s3
+        type: task
+        name: Rechnung prüfen und freigeben
+        role: kostenstelle
+        system: outlook
+        duration_min: 15
+        pain_points:
+          - Mails gehen unter
+          - Keine Erinnerung
+        next:
+          - d1
+      - id: d1
+        type: decision
+        name: Betrag > 5.000 €?
+        next:
+          - to: s4
+            when: ja
+          - to: s5
+            when: nein
+      - id: s4
+        type: task
+        name: Zweitfreigabe
+        role: gf
+        duration_min: 10
+        next:
+          - s5
+      - id: s5
+        type: task
+        name: Rechnung buchen
+        role: buchhaltung
+        system: erp
+        duration_min: 5
+        next:
+          - end
+      - id: end
+        type: end
+        name: Rechnung gebucht
+  to_be:
+    description: Automatische Erfassung, Freigabe im Workflow.
+    steps:
+      - id: start
+        type: start
+        name: Rechnung geht ein
+        next:
+          - t1
+      - id: t1
+        type: task
+        name: Rechnung automatisch erfassen
+        system: ocr
+        duration_min: 1
+        replaces:
+          - s1
+        next:
+          - t2
+      - id: t2
+        type: task
+        name: Freigabe im Workflow
+        role: kostenstelle
+        system: workflow
+        duration_min: 5
+        replaces:
+          - s2
+          - s3
+        next:
+          - d1
+      - id: d1
+        type: decision
+        name: Betrag > 5.000 €?
+        next:
+          - to: s4
+            when: ja
+          - to: s5
+            when: nein
+      - id: s4
+        type: task
+        name: Zweitfreigabe
+        role: gf
+        system: workflow
+        duration_min: 5
+        next:
+          - s5
+      - id: s5
+        type: task
+        name: Rechnung buchen
+        role: buchhaltung
+        system: erp
+        duration_min: 2
+        next:
+          - end
+      - id: end
+        type: end
+        name: Rechnung gebucht
+kpis:
+  - name: Durchlaufzeit
+    unit: Tage
+    as_is: 7
+    to_be: 2
+  - name: Fehlerquote
+    unit: '%'
+    as_is: 4
+    to_be: 1
