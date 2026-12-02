@@ -10,8 +10,11 @@ auswerten.
 npm install
 npm run dev        # http://localhost:5173
 npm test           # Tests des Datenmodells
-npm run build      # statische App in dist/
+npm run build      # statische App in dist/ (braucht einen Webserver)
+npm run build:single  # eine einzige HTML-Datei in dist-single/, per Doppelklick nutzbar
 ```
+
+Die Datei aus `build:single` läuft ohne Installation und offline; einfach in Chrome oder Edge öffnen.
 
 Ordner-Speicherung nutzt die File System Access API und funktioniert in **Chrome und Edge**. In anderen Browsern arbeitet die App
 im Browser-Speicher; Dateien lassen sich dort herunterladen und importieren.
